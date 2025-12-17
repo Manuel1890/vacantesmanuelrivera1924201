@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Vacantes</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+
+        <div th:replace="~{fragments/ui :: nav}"></div>
+        <div th:replace="~{fragments/ui :: alerts}"></div>
+
+        <h1>Mis Vacantes</h1>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Ubicación</th>
+                <th>Estado</th>
+                <th>Acción</th>
+                <th>Solicitudes</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            <tr th:if="${#lists.isEmpty(vacantes)}">
+                <td colspan="6" style="text-align:center; opacity:.85;">No has creado vacantes todavía.</td>
+            </tr>
+
+            <tr th:each="v : ${vacantes}">
+                <td th:text="${v.id}"></td>
+                <td th:text="${v.titulo}"></td>
+                <td th:text="${v.ubicacion}"></td>
+                <td th:text="${v.estado}"></td>
+                <td>
+                    <a class="btn" th:href="@{/vacantes/{id}(id=${v.id})}">Ver</a>
+                </td>
+                <td>
+                    <a class="btn btn-primary"
+                       th:href="@{/empleadores/vacantes/{id}/solicitudes(id=${v.id})}">
+                        Ver solicitudes
+                    </a>
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+
+
+
+        <div class="nav">
+            <div class="nav-left">
+                <span class="badge">Sistema de Vacantes</span>
+            </div>
+            <div class="nav-right">
+                <a class="btn" href="/registro">Crear cuenta</a>
+            </div>
+        </div>
+
+        <h1>Iniciar sesión</h1>
+
+        <form th:action="@{/login}" method="post" class="grid">
+            <div>
+                <label>Correo</label>
+                <input class="input" type="email" name="username" required>
+            </div>
+
+            <div>
+                <label>Contraseña</label>
+                <input class="input" type="password" name="password" required>
+            </div>
+
+            <div style="grid-column:1/-1; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <button class="btn btn-primary" type="submit">Entrar</button>
+                <a class="btn" href="/vacantes">Ver vacantes públicas</a>
+            </div>
+        </form>
+
+        <div class="alert alert-danger" th:if="${param.error}">❌ Credenciales incorrectas</div>
+        <div class="alert alert-ok" th:if="${param.logout}">✅ Sesión cerrada</div>
+        <div class="alert alert-ok" th:if="${param.registered}">✅ Cuenta creada. Ya puedes iniciar sesión.</div>
+    </div>
+</div>
+</body>
+</html>

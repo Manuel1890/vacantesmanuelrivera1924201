@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Empleador</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/ui :: nav}"></div>
+<div th:replace="~{fragments/ui :: alerts}"></div>
+
+
+<h1>Registrar Empleador</h1>
+
+<form th:action="@{/empleadores/guardar}" th:object="${empleador}" method="post">
+
+    <label>Nombre:</label><br>
+    <input type="text" th:field="*{nombre}" required><br><br>
+
+    <label>Correo:</label><br>
+    <input type="email" th:field="*{correo}" required><br><br>
+
+    <label>Contraseña:</label><br>
+    <!-- OJO: tu campo se llama contrasenaHash en la BD, aquí lo llenamos directo por ahora -->
+    <input type="password" th:field="*{contrasenaHash}" required><br><br>
+
+    <label>Empresa:</label><br>
+    <input type="text" th:field="*{empresa}" required><br><br>
+
+    <button type="submit">Guardar Empleador</button>
+</form>
+
+<br>
+<a href="/vacantes/nueva">Volver a registrar vacante</a>
+
+</body>
+</html>

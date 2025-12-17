@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Postulaciones</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+
+        <div th:replace="~{fragments/ui :: nav}"></div>
+        <div th:replace="~{fragments/ui :: alerts}"></div>
+
+        <h1>Mis Postulaciones</h1>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Vacante</th>
+                <th>Estado</th>
+                <th>Nota del reclutador</th>
+                <th>Fecha</th>
+                <th>CV</th>
+                <th>Acción</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:if="${#lists.isEmpty(solicitudes)}">
+                <td colspan="7" style="text-align:center; opacity:.85;">Aún no has postulado a ninguna vacante.</td>
+            </tr>
+
+            <tr th:each="s : ${solicitudes}">
+                <td th:text="${s.id}"></td>
+                <td th:text="${s.vacante.titulo}"></td>
+                <td th:text="${s.estado}"></td>
+
+                <td>
+                    <span th:if="${s.notaReclutador != null && !#strings.isEmpty(s.notaReclutador)}"
+                          th:text="${s.notaReclutador}"></span>
+                    <span th:if="${s.notaReclutador == null || #strings.isEmpty(s.notaReclutador)}">-</span>
+                </td>
+
+                <td th:text="${s.fechaSolicitud}"></td>
+
+                <td>
+                    <a class="btn" th:if="${s.cvRuta != null}" th:href="@{/solicitudes/{id}/cv(id=${s.id})}" target="_blank">Ver CV</a>
+                    <span th:if="${s.cvRuta == null}">Sin CV</span>
+                </td>
+
+                <td>
+                    <a class="btn btn-primary" th:href="@{/vacantes/{id}(id=${s.vacante.id})}">Ver Vacante</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+</body>
+</html>

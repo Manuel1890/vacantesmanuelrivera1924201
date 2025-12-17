@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+
+
+
+
+        <div class="nav">
+            <div class="nav-left">
+                <span class="badge">Sistema de Vacantes</span>
+            </div>
+            <div class="nav-right">
+                <a class="btn" href="/login">Volver al login</a>
+            </div>
+        </div>
+
+        <h1>Registro de usuario</h1>
+
+        <form th:action="@{/registro}" th:object="${usuario}" method="post" class="grid">
+            <div>
+                <label>Nombre</label>
+                <input class="input" type="text" th:field="*{nombre}" required>
+            </div>
+
+            <div>
+                <label>Correo</label>
+                <input class="input" type="email" th:field="*{correo}" required>
+            </div>
+
+            <div>
+                <label>Contraseña</label>
+                <input class="input" type="password" name="passwordPlano" required>
+            </div>
+
+            <div>
+                <label>Rol</label>
+                <select class="input" name="rolSeleccionado" required>
+                    <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option>
+                </select>
+            </div>
+
+            <div style="grid-column:1/-1;">
+                <button class="btn btn-primary" type="submit">Crear cuenta</button>
+            </div>
+        </form>
+
+        <div class="alert alert-danger" th:if="${param.error}">❌ No se pudo registrar (correo ya existe o error de datos).</div>
+    </div>
+</div>
+</body>
+</html>

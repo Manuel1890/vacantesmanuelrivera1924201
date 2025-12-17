@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!-- NAV (fragmento reutilizable) -->
+<div th:fragment="nav">
+    <div class="nav">
+        <div class="nav-left">
+            <span class="badge" sec:authorize="isAuthenticated()">
+                Sesión: <b sec:authentication="name">correo</b>
+            </span>
+            <span class="badge" sec:authorize="isAnonymous()">Público</span>
+        </div>
+
+        <div class="nav-right">
+            <a class="btn" href="/vacantes">Vacantes</a>
+
+            <a class="btn" sec:authorize="hasRole('ASPIRANTE')" href="/mis-postulaciones">
+                Mis postulaciones
+            </a>
+
+            <a class="btn" sec:authorize="hasAnyRole('EMPLEADOR','ADMIN')" href="/empleadores/vacantes">
+                Mis vacantes
+            </a>
+
+            <a class="btn" sec:authorize="hasAnyRole('EMPLEADOR','ADMIN')" href="/solicitudes">
+                Solicitudes
+            </a>
+
+            <a class="btn" sec:authorize="isAnonymous()" href="/login">Login</a>
+
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+                <button class="btn btn-danger" type="submit">Cerrar sesión</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ALERTAS (por params ok/error) -->
+<div th:fragment="alerts">
+    <div class="alert alert-ok" th:if="${param.ok}">✅ Acción realizada.</div>
+    <div class="alert alert-bad" th:if="${param.error}">❌ Ocurrió un error.</div>
+</div>
+
+</body>
+</html>

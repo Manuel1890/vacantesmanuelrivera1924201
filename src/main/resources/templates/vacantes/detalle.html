@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${vacante.titulo}">Detalle Vacante</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+
+        <div th:replace="~{fragments/ui :: nav}"></div>
+        <div th:replace="~{fragments/ui :: alerts}"></div>
+
+
+        <div class="nav">
+            <div class="nav-left">
+                <span class="badge">Sesión: <b sec:authentication="name">correo</b></span>
+            </div>
+            <div class="nav-right">
+                <a class="btn" href="/vacantes">Vacantes</a>
+                <a class="btn" sec:authorize="hasRole('ASPIRANTE')" href="/mis-postulaciones">Mis postulaciones</a>
+                <a class="btn" sec:authorize="hasAnyRole('EMPLEADOR','ADMIN')" href="/empleadores/vacantes">Mis vacantes</a>
+                <a class="btn" sec:authorize="hasAnyRole('EMPLEADOR','ADMIN')" href="/solicitudes">Solicitudes</a>
+
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+                    <button class="btn btn-danger" type="submit">Cerrar sesión</button>
+                </form>
+            </div>
+        </div>
+
+        <h1 th:text="${vacante.titulo}">Título</h1>
+
+        <div class="grid2">
+            <div class="kpi"><span class="kpi-label">Ubicación</span><span class="kpi-value" th:text="${vacante.ubicacion}"></span></div>
+            <div class="kpi"><span class="kpi-label">Estado</span><span class="kpi-value" th:text="${vacante.estado}"></span></div>
+        </div>
+
+        <div class="alert alert-ok" th:if="${yaPostulo}">
+            ✅ Ya postulaste a esta vacante.
+        </div>
+        <div class="alert alert-bad" th:if="${errorPostulacion}">
+            ❌ No se pudo procesar la postulación. Revisa tu usuario/rol o el archivo PDF.
+        </div>
+
+        <h2>Descripción</h2>
+        <p th:text="${vacante.descripcion}"></p>
+
+        <h2>Requisitos</h2>
+        <p th:text="${vacante.requisitos}"></p>
+
+        <hr class="sep">
+
+        <h2>Postularme</h2>
+
+        <div class="alert" sec:authorize="!hasRole('ASPIRANTE')">
+            Para postular necesitas entrar con una cuenta <b>ASPIRANTE</b>.
+        </div>
+
+        <form sec:authorize="hasRole('ASPIRANTE')"
+              th:action="@{/vacantes/{id}/postular(id=${vacante.id})}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <label class="label">Currículum (PDF):</label>
+            <input class="input" type="file" name="cv" accept="application/pdf" required>
+            <button class="btn btn-primary" type="submit">Postularme</button>
+        </form>
+
+    </div>
+</div>
+</body>
+</html>

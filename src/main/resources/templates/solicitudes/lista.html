@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitudes</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+
+        <div th:replace="~{fragments/ui :: nav}"></div>
+        <div th:replace="~{fragments/ui :: alerts}"></div>
+
+        <h1>Solicitudes</h1>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Vacante</th>
+                <th>Aspirante</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+                <th>Nota</th>
+                <th>Acción</th>
+                <th>CV</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:if="${#lists.isEmpty(solicitudes)}">
+                <td colspan="8" style="text-align:center; opacity:.85;">No hay solicitudes aún.</td>
+            </tr>
+
+            <tr th:each="s : ${solicitudes}">
+                <td th:text="${s.id}"></td>
+                <td th:text="${s.vacante.titulo}"></td>
+                <td th:text="${s.aspirante.id}"></td>
+
+                <td>
+                    <form th:action="@{/solicitudes/{id}/estado(id=${s.id})}" method="post">
+                        <select class="input" name="estado">
+                            <option value="PENDIENTE" th:selected="${s.estado.name() == 'PENDIENTE'}">PENDIENTE</option>
+                            <option value="REVISADA"  th:selected="${s.estado.name() == 'REVISADA'}">REVISADA</option>
+                            <option value="ACEPTADA"  th:selected="${s.estado.name() == 'ACEPTADA'}">ACEPTADA</option>
+                            <option value="RECHAZADA" th:selected="${s.estado.name() == 'RECHAZADA'}">RECHAZADA</option>
+                        </select>
+                </td>
+
+                <td th:text="${s.fechaSolicitud}"></td>
+
+                <td>
+                    <input class="input" type="text" name="nota" placeholder="Nota reclutador" th:value="${s.notaReclutador}">
+                </td>
+
+                <td>
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    </form>
+                </td>
+
+                <td>
+                    <a class="btn" th:if="${s.cvRuta != null}" th:href="@{/solicitudes/{id}/cv(id=${s.id})}" target="_blank">Ver CV</a>
+                    <span th:if="${s.cvRuta == null}">Sin CV</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+</body>
+</html>

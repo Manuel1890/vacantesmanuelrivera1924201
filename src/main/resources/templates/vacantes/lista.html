@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Vacantes</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+
+        <div th:replace="~{fragments/ui :: nav}"></div>
+        <div th:replace="~{fragments/ui :: alerts}"></div>
+
+
+        <div class="nav">
+            <div class="nav-left">
+                <span class="badge">Sesión: <b sec:authentication="name">correo</b></span>
+                <span class="badge" sec:authorize="isAnonymous()">Público</span>
+            </div>
+
+            <div class="nav-right">
+                <a class="btn" href="/vacantes">Vacantes</a>
+
+                <a class="btn" sec:authorize="hasRole('ASPIRANTE')" href="/mis-postulaciones">Mis postulaciones</a>
+
+                <a class="btn" sec:authorize="hasAnyRole('EMPLEADOR','ADMIN')" href="/empleadores/vacantes">Mis vacantes</a>
+                <a class="btn" sec:authorize="hasAnyRole('EMPLEADOR','ADMIN')" href="/solicitudes">Solicitudes</a>
+
+                <!-- ✅ YA REGRESÓ -->
+                <a class="btn btn-primary" sec:authorize="hasAnyRole('EMPLEADOR','ADMIN')" href="/vacantes/nueva">Crear vacante</a>
+
+                <a class="btn" sec:authorize="isAnonymous()" href="/login">Login</a>
+
+                <a class="btn btn-primary" sec:authorize="hasAnyRole('EMPLEADOR','ADMIN')" href="/vacantes/nueva">
+                    Crear vacante
+                </a>
+
+
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+                    <button class="btn btn-danger" type="submit">Cerrar sesión</button>
+                </form>
+            </div>
+        </div>
+
+        <h1>Lista de Vacantes</h1>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Ubicación</th>
+                <th>Estado</th>
+                <th>Acción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(vacantes)}">
+                <td colspan="5" style="text-align:center; opacity:.85;">No hay vacantes registradas.</td>
+            </tr>
+
+            <tr th:each="v : ${vacantes}">
+                <td th:text="${v.id}"></td>
+                <td th:text="${v.titulo}"></td>
+                <td th:text="${v.ubicacion}"></td>
+                <td th:text="${v.estado}"></td>
+                <td>
+                    <a class="btn btn-primary" th:href="@{/vacantes/{id}(id=${v.id})}">Ver vacante</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
